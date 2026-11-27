@@ -1,57 +1,64 @@
-name: flags_app_ivanov
-description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+# Угадай флаг (Guess the Flag)
 
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-# In Windows, build-name is used as the major, minor, and patch parts
-# of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+Flutter-приложение, которое показывает флаг случайной страны и позволяет листать флаги кнопкой «Следующий флаг». Отображает название страны и счётчик просмотренных флагов.
 
-environment:
-  sdk: ^3.14.0
+## Автор
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
-dependencies:
-  flutter:
-    sdk: flutter
-  material_ui: ^1.1.0
+Подберезников Владислав, группа ИСП-243
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+## Стек и версии
 
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
+- Flutter: 3.35.0
+- Dart: 3.9.0
+- Платформа: Web (Chrome)
+- IDE: VS Code
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^6.0.0
+## Скриншот
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
+![Скриншот приложения](img/step6_Подберезников.png)
 
-# The following section is specific to Flutter packages.
-flutter:
-  uses-material-design: true
-  assets:
-    - assets/images/
+## Структура проекта
+
+- `lib/main.dart` — точка входа, MaterialApp с отключённым DEBUG-баннером
+- `lib/data/flags_data.dart` — модель Flag и список флагов с путями к картинкам
+- `lib/screens/flag_screen.dart` — StatefulWidget: случайный выбор, счётчик, setState
+- `lib/widgets/gradient_background.dart` — StatelessWidget с LinearGradient-фоном
+- `lib/widgets/flag_card.dart` — StatelessWidget карточки флага (принимает Flag)
+- `assets/images/` — 6 изображений флагов
+
+## Как запустить
+
+    git clone <https://github.com/Wolias/Flutter_Lab6.git>
+    cd flags_app_ivanov
+    flutter pub get
+    flutter run -d chrome
+
+## Что изучил
+
+- Как строить дерево виджетов от MaterialApp до собственных компонентов.
+- Как разделять код по папкам: screens, widgets, data.
+- Как передавать данные в StatelessWidget через параметры конструктора.
+- Как управлять состоянием через StatefulWidget и setState().
+- Как подключать изображения через pubspec.yaml и секцию assets.
+- Как использовать Random из dart:math для случайного выбора элемента списка.
+
+## Ответы на вопросы
+
+**1. Чем отличается StatefulWidget от StatelessWidget?**
+StatelessWidget не меняется после создания, его build вызывается один раз. StatefulWidget хранит изменяемое состояние в объекте State и перерисовывается при вызове setState().
+
+**2. Зачем нужен setState()?**
+Он сообщает Flutter, что состояние изменилось, и планирует перестройку виджета. Без него переменная поменяется, но UI останется прежним.
+
+**3. Как работает Random из dart:math?**
+Random() — генератор псевдослучайных чисел. nextInt(n) возвращает целое от 0 до n-1. Используем для выбора индекса флага из списка.
+
+**4. Что такое LinearGradient?**
+Градиентная заливка вдоль линии, задаётся через begin, end и список colors. Применяется в BoxDecoration контейнера как фон.
+
+**5. Как подключить assets?**
+В pubspec.yaml в секции flutter: добавить assets: со списком путей или папок, затем выполнить flutter pub get.
+
+**6. Зачем debugShowCheckedModeBanner: false?**
+Убирает красную ленту «DEBUG» в углу экрана — приложение выглядит аккуратно.
+
